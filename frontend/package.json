@@ -1,0 +1,29 @@
+{
+  "name": "invoice-ui",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run --config vitest.config.js && node --test src/features/result/normalize.test.js"
+  },
+  "dependencies": {
+    "@azure/msal-browser": "^5.21.0",
+    "@azure/msal-react": "^5.7.0",
+    "pdfjs-dist": "^6.3.289",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-markdown": "^10.1.0",
+    "react-router-dom": "^7.18.3",
+    "remark-breaks": "^4.0.0",
+    "remark-gfm": "^4.0.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^5.2.0",
+    "react-test-renderer": "^18.3.1",
+    "vite": "^8.2.2",
+    "vitest": "^5.0.0"
+  }
+}

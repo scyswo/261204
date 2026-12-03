@@ -1,0 +1,1460 @@
+/* Workspace structure and shared component styles. */
+#appShell {
+  min-height: 100dvh;
+}
+.header {
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 20px;
+  background: white;
+  border-bottom: 1px solid var(--line);
+}
+.header-left,
+.header-right,
+.user-account {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.header-right {
+  gap: 20px;
+}
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  background: var(--soft-blue);
+  color: var(--primary);
+  border-radius: 10px;
+}
+.title {
+  font-size: 18px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.brand-subtitle {
+  font-size: 11px;
+  color: #64748b;
+  letter-spacing: 0.04em;
+}
+.document-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--secondary);
+  font-size: 12px;
+  min-width: 0;
+}
+.document-id {
+  max-width: 200px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.status-dot {
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--muted);
+}
+.is-uploaded .status-dot {
+  background: var(--success);
+}
+.help-menu {
+  position: relative;
+  font-size: 12px;
+}
+.help-menu summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--secondary);
+  list-style: none;
+  white-space: nowrap;
+  border-radius: 4px;
+}
+.help-menu summary::-webkit-details-marker {
+  display: none;
+}
+.help-menu[open] summary {
+  color: var(--primary);
+}
+.help-content {
+  position: absolute;
+  z-index: 10;
+  top: 36px;
+  right: 0;
+  width: 280px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: white;
+  box-shadow: 0 8px 24px #0f172a12;
+}
+.help-content ol {
+  padding-left: 20px;
+  line-height: 2;
+}
+.help-content p {
+  color: var(--secondary);
+}
+.workspace {
+  display: grid;
+  /* 最小值由內容決定：結果欄 320px 是欄位名稱與輸入框的下限，
+     預覽 380px 是 A4 頁面還讀得出標題的下限。
+     空間充足時維持 63/37，變少時兩欄各自逼近最小值、比例自動拉平，
+     不必再為中等寬度多設一個斷點。 */
+  grid-template-columns: minmax(380px, 63fr) minmax(320px, 37fr);
+  align-items: start;
+  gap: 16px;
+  padding: 0;
+}
+.workspace-card {
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+}
+.left-panel {
+  min-width: 0;
+  display: grid;
+  gap: 16px;
+}
+.section {
+  padding: 20px;
+}
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.section-title .icon {
+  color: var(--primary);
+  width: 18px;
+  height: 18px;
+}
+.section-description {
+  color: var(--secondary);
+  font-size: 12px;
+  margin: 4px 0 16px;
+}
+.upload-box {
+  width: 100%;
+  min-height: 184px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 20px;
+  border: 1px dashed #b6cdf3;
+  border-radius: 10px;
+  background: #f8fbff;
+}
+.upload-box > * {
+  pointer-events: none;
+}
+.upload-box:hover,
+.upload-box.dragover {
+  background: var(--soft-blue);
+  border-color: var(--primary);
+}
+.upload-box.dragover {
+  box-shadow: var(--focus);
+}
+.upload-icon {
+  color: var(--primary);
+  margin-bottom: 4px;
+}
+.upload-text {
+  font-size: 13px;
+  font-weight: 600;
+}
+.upload-hint {
+  font-size: 12px;
+  color: var(--secondary);
+}
+.upload-choose {
+  margin-top: 4px;
+  padding: 4px 12px;
+  border: 1px solid #b6cdf3;
+  background: white;
+  color: var(--primary);
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.file-input {
+  display: none;
+}
+.selected-file {
+  padding: 12px;
+  margin-top: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #f8fafc;
+  font-size: 12px;
+}
+.file-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+}
+.file-meta {
+  color: var(--secondary);
+  margin-top: 4px;
+}
+.file-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+}
+.file-actions button {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--primary);
+  font-size: 12px;
+}
+.file-actions button:last-child {
+  color: var(--secondary);
+}
+.file-actions button:hover {
+  text-decoration: underline;
+}
+.fields-section {
+  padding-bottom: 16px;
+}
+.field-preset {
+  margin-bottom: 16px;
+}
+.field-preset label,
+.field-add label {
+  display: block;
+  color: var(--secondary);
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.field-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.field-list:empty {
+  display: none;
+}
+.field-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  height: 30px;
+  padding: 0 8px 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--ink);
+  background: #f1f5f9;
+  font-size: 12.5px;
+  overflow-wrap: anywhere;
+}
+.field-chip button {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border: 0;
+  border-radius: 50%;
+  color: #64748b;
+  background: transparent;
+  font-size: 15px;
+  line-height: 1;
+}
+.field-chip button:hover {
+  color: var(--error);
+  background: white;
+}
+.field-add {
+  display: grid;
+  gap: 8px;
+}
+.field-add label {
+  margin: 0;
+}
+.field-add-hint {
+  color: var(--secondary);
+  font-size: 12px;
+}
+.field-add-trigger {
+  width: 100%;
+  min-height: 88px;
+  padding: 8px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: white;
+  text-align: left;
+  cursor: text;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.field-add-trigger:hover {
+  border-color: var(--primary);
+}
+.field-add-trigger-text {
+  font-size: 13px;
+  color: var(--ink);
+}
+.field-add-trigger-placeholder {
+  font-size: 13px;
+  color: #64748b;
+}
+.field-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(15, 23, 42, 0.4);
+}
+.field-modal {
+  width: min(560px, 100%);
+  max-height: min(640px, calc(100dvh - 48px));
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  background: white;
+  box-shadow: 0 16px 48px rgba(15, 23, 42, 0.2);
+}
+.field-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--line);
+}
+.field-modal-header h3 {
+  font-size: 15px;
+  font-weight: 600;
+}
+.field-modal-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 20px;
+  display: grid;
+  gap: 12px;
+}
+.field-modal-textarea {
+  min-height: 220px;
+  resize: vertical;
+}
+.field-modal-current {
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.field-modal-current-label {
+  margin-bottom: 8px;
+  color: var(--secondary);
+  font-size: 12px;
+  font-weight: 600;
+}
+.field-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 16px 20px;
+  border-top: 1px solid var(--line);
+}
+.preset-save {
+  margin-top: 16px;
+}
+.preset-save-toggle {
+  width: 100%;
+  padding: 4px 0;
+  border: 0;
+  background: transparent;
+  color: var(--primary);
+  text-align: left;
+  font-size: 12px;
+  border-radius: 4px;
+}
+.preset-save-toggle:hover {
+  color: var(--primary-hover);
+  text-decoration: underline;
+}
+.preset-save-form {
+  margin-top: 8px;
+  padding: 12px;
+  background: #f8fafc;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.preset-save-desc,
+.preset-save-status {
+  color: var(--secondary);
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+.preset-save-status {
+  margin-top: 8px;
+  margin-bottom: 0;
+}
+.preset-save-status.success {
+  color: var(--success);
+}
+.preset-save-status.is-error {
+  color: var(--error);
+}
+.preset-save-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.preset-save-row input {
+  flex: 1 1 100px;
+  width: 0;
+}
+.preset-save-row .btn {
+  flex-shrink: 0;
+}
+.hint-card {
+  margin-top: 16px;
+  padding: 12px 16px;
+  border: 1px solid #dbeafe;
+  border-radius: 10px;
+  background: var(--soft-blue);
+  font-size: 12px;
+  color: var(--secondary);
+  line-height: 1.7;
+}
+.hint-card-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--primary-hover);
+}
+.preset-manage-header {
+  color: var(--secondary);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.preset-manage-current {
+  margin: 6px 0 12px;
+  font-size: 13px;
+  color: var(--secondary);
+  overflow-wrap: anywhere;
+}
+.preset-manage-name {
+  font-weight: 600;
+  color: var(--ink);
+}
+.preset-manage-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 4px;
+}
+.preset-manage-actions-primary {
+  display: flex;
+  gap: 8px;
+}
+.preset-manage-actions .btn {
+  min-height: 34px;
+  padding: 6px 12px;
+  font-size: 12.5px;
+  font-weight: 500;
+}
+.preset-manage-actions .btn svg {
+  width: 14px;
+  height: 14px;
+}
+.confirm-box {
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  background: #fef2f2;
+}
+.confirm-title {
+  font-size: 12px;
+  color: var(--error);
+  font-weight: 600;
+}
+.confirm-text {
+  font-size: 12px;
+  margin-top: 8px;
+  overflow-wrap: anywhere;
+}
+.confirm-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+.confirm-btn {
+  flex: 1;
+  padding: 8px 4px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 12px;
+}
+.confirm-btn.is-danger {
+  color: white;
+  background: var(--error);
+  border-color: var(--error);
+}
+.preview-actions {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 8px;
+}
+.preview-actions .btn {
+  white-space: nowrap;
+}
+.extract-button {
+  min-width: 128px;
+}
+.extract-button-hint {
+  position: relative;
+  display: inline-flex;
+}
+.extract-button-hint[tabindex] {
+  cursor: not-allowed;
+}
+.extract-button-hint .extract-button:disabled {
+  pointer-events: none;
+}
+.extract-tooltip {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 50;
+  width: max-content;
+  max-width: 220px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: #20242a;
+  color: #fff;
+  font-size: 13px;
+  line-height: 1.5;
+  visibility: hidden;
+  pointer-events: none;
+}
+.extract-button-hint:hover .extract-tooltip,
+.extract-button-hint:focus .extract-tooltip {
+  visibility: visible;
+}
+.preview-panel,
+.right-panel {
+  overflow: hidden;
+  min-height: calc(100dvh - 104px);
+}
+.preview-panel {
+  display: flex;
+  flex-direction: column;
+  height: calc(100dvh - 104px);
+  min-height: 560px;
+}
+.preview-header,
+.result-header {
+  min-height: 76px;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.preview-header {
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+.preview-heading {
+  min-width: 0;
+}
+.preview-toolbar-row {
+  display: flex;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--line);
+}
+.preview-file {
+  min-width: 0;
+  max-width: 320px;
+  font-size: 12px;
+  color: var(--secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.preview-toolbar {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 4px;
+}
+.zoom-label {
+  font-size: 12px;
+  color: #64748b;
+  min-width: 36px;
+  text-align: center;
+}
+.toolbar-divider {
+  height: 16px;
+  width: 1px;
+  background: var(--line);
+  margin: 0 4px;
+}
+.fit-button {
+  width: auto;
+  padding: 4px 8px;
+  white-space: nowrap;
+  font-size: 12px;
+}
+.preview-container {
+  flex: 1;
+  min-height: 0;
+  padding: 20px;
+  background: #f8fafc;
+  overflow: auto;
+  /* 固定保留捲軸寬度，捲軸出現/消失才不會讓容器寬度跟著抖動，
+     不然 PdfPreview 用 ResizeObserver 監看寬度會被捲軸自己觸發的
+     寬度變化打成無限重畫迴圈（CPU 灌爆、分頁看起來當機）。 */
+  scrollbar-gutter: stable;
+}
+.preview-container .upload-box {
+  height: 100%;
+  min-height: 320px;
+}
+.preview-footer {
+  flex-shrink: 0;
+  display: grid;
+  gap: 12px;
+  padding: 16px 20px 20px;
+}
+.preview-footer .status {
+  margin-top: 0;
+}
+.preview-frame {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: white;
+  box-shadow: var(--shadow);
+}
+/* 寬度由縮放百分比控制（見 DocumentWorkspace），
+   所以不能鎖在容器寬度內，高度也要跟著等比變化 */
+.preview-image {
+  height: auto;
+  max-width: none;
+  object-fit: contain;
+}
+.pdf-preview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+}
+.pdf-preview-page {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: white;
+  box-shadow: var(--shadow);
+}
+.pdf-preview-status {
+  padding: 40px 16px;
+  text-align: center;
+  color: var(--secondary);
+}
+.empty-state {
+  padding: 40px 16px;
+  text-align: center;
+}
+.empty-state-icon {
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 20px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: white;
+  color: #64748b;
+}
+.empty-state h3 {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.empty-state-description {
+  font-size: 12px;
+  line-height: 1.8;
+  color: var(--secondary);
+}
+.supported-formats {
+  display: block;
+  margin-top: 20px;
+  color: #64748b;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+}
+.result-clear {
+  flex-shrink: 0;
+  min-height: 32px;
+  padding: 4px 12px;
+  font-size: 12px;
+}
+.result-content {
+  padding: 20px;
+}
+.result-content .empty-state {
+  padding: 40px 0 32px;
+}
+.result-content .empty-state-icon {
+  background: #f8fafc;
+}
+.result-info {
+  padding: 16px;
+  border: 1px solid #dbeafe;
+  border-radius: 8px;
+  background: var(--soft-blue);
+  font-size: 12px;
+  color: var(--secondary);
+}
+.result-info strong {
+  color: #1e40af;
+  font-weight: 600;
+}
+.result-info ul {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0;
+  display: grid;
+  gap: 12px;
+}
+.result-info li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.result-info .icon {
+  color: var(--accent);
+}
+.result-info p {
+  font-size: 11px;
+  color: #64748b;
+}
+.result-response-label {
+  margin-bottom: 12px;
+  color: var(--secondary);
+  font-size: 12px;
+}
+.result-raw {
+  margin: 0;
+  padding: 16px;
+  max-height: calc(100dvh - 240px);
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #f8fafc;
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.8;
+  white-space: pre;
+}
+.result-reveal {
+  animation: result-in 180ms ease-out;
+}
+@keyframes result-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.agent-trigger {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 20;
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  color: white;
+  background: var(--primary);
+  box-shadow: 0 4px 16px #2563eb30;
+  transition:
+    transform 160ms ease,
+    box-shadow 160ms ease,
+    background 160ms ease;
+}
+.agent-trigger:hover {
+  transform: translateY(-1px);
+  background: var(--primary-hover);
+  box-shadow: 0 8px 24px #2563eb40;
+}
+.agent-panel {
+  position: fixed;
+  z-index: 20;
+  bottom: 92px;
+  right: 24px;
+  width: min(344px, calc(100vw - 48px));
+  display: flex;
+  flex-direction: column;
+  height: min(480px, calc(100vh - 140px));
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: white;
+  box-shadow: 0 8px 32px #0f172a20;
+}
+.agent-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+  background: var(--soft-blue);
+  color: var(--primary);
+  font-size: 14px;
+  font-weight: 600;
+}
+.agent-header span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.agent-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.agent-empty {
+  color: var(--secondary);
+  line-height: 1.8;
+  font-size: 13px;
+}
+.agent-message {
+  max-width: 85%;
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.agent-message-user {
+  align-self: flex-end;
+  background: var(--primary);
+  color: white;
+  border-bottom-right-radius: 2px;
+}
+.agent-message-assistant {
+  align-self: flex-start;
+  background: var(--soft-blue);
+  color: var(--text);
+  border-bottom-left-radius: 2px;
+}
+.agent-message-error {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+.agent-input-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 12px;
+  border-top: 1px solid var(--line);
+}
+.agent-input {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 13px;
+  /* 換行由 Shift + Enter 產生，高度靠 JS 撐開，所以不給使用者手動拉 */
+  font-family: inherit;
+  line-height: 1.5;
+  max-height: 120px;
+  overflow-y: auto;
+  resize: none;
+}
+.agent-send {
+  flex-shrink: 0;
+  padding: 8px 16px;
+  font-size: 13px;
+}
+.agent-panel p {
+  padding: 20px;
+  color: var(--secondary);
+  line-height: 1.8;
+  font-size: 13px;
+}
+.preview-container.dragover {
+  box-shadow: inset 0 0 0 2px var(--primary);
+  background: var(--soft-blue);
+}
+
+/* Header → toolbar → document / result workspace. */
+.header-logo { width: 38px; height: 38px; object-fit: contain; }
+.account-name { max-width: 180px; overflow: hidden; text-overflow: ellipsis; }
+.account-dropdown { width: 160px; padding: 12px; }
+.account-dropdown button { width: 100%; }
+.header-right { flex-wrap: wrap; }
+.header-right > .btn { flex-shrink: 0; white-space: nowrap; }
+.workspace-layout { padding: 20px; display: grid; gap: 16px; }
+.workspace-toolbar { margin: 0; padding: 0; min-width: 0; }
+.workspace-toolbar:disabled { opacity: .65; }
+.fields-section { padding: 20px; }
+.fields-section .section-title { margin-bottom: 2px; }
+.fields-section .section-description { margin: 0 0 18px; }
+.field-mode-toggle { display: inline-flex; gap: 4px; padding: 4px; border-radius: 10px; background: #f1f5f9; margin-bottom: 20px; }
+.field-mode-toggle-item { padding: 8px 16px; border: 0; border-radius: 8px; background: transparent; color: var(--secondary); font-size: 13px; font-weight: 600; }
+.field-mode-toggle-item:hover { color: var(--primary); }
+.field-mode-toggle-item.is-active { background: white; color: var(--primary); box-shadow: var(--shadow); }
+.field-mode-panel { display: block; }
+.field-source-block .field-preset { margin: 0; max-width: 400px; }
+.field-source-block.field-add { max-width: 640px; }
+.field-divider { border-top: 1px solid var(--line); margin: 20px 0; }
+.field-current-block .field-list { margin-bottom: 0; }
+.field-current-header { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+.field-current-title { font-size: 13px; font-weight: 600; color: var(--ink); }
+.field-current-count { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: var(--soft-blue); color: var(--primary-hover); font-size: 11px; font-weight: 700; }
+.field-current-empty { margin-top: 10px; font-size: 12.5px; color: var(--muted); }
+.field-chip-add { display: inline-flex; align-items: center; height: 30px; padding: 0 12px; border: 1px dashed #cbd5e1; border-radius: 999px; background: transparent; color: var(--secondary); font-size: 12.5px; font-weight: 500; }
+.field-chip-add:hover { border-color: var(--primary); color: var(--primary); background: var(--soft-blue); }
+.field-chip-add-input { height: 30px; min-height: 30px; width: 140px; padding: 0 12px; border-radius: 999px; font-size: 12.5px; }
+.custom-field-textarea { min-height: 120px; resize: vertical; }
+.custom-field-actions { display: flex; justify-content: flex-end; margin-top: 14px; }
+.preset-save-toggle-btn { width: auto; padding: 8px 14px; font-size: 13px; }
+.save-modal-fields-preview { color: var(--ink); font-size: 13px; overflow-wrap: anywhere; }
+.workspace { align-items: stretch; }
+.workspace .preview-panel { height: calc(100dvh - 226px); min-height: 540px; position: sticky; top: 16px; }
+/* 欄位設定收起後，預覽填滿頁首下方高度（64px 頁首 + 40px 外距）。 */
+.workspace-layout-recognizing .preview-panel { height: calc(100dvh - 104px); }
+.workspace .right-panel { min-height: 540px; display: flex; flex-direction: column; overflow: visible; }
+.result-header { border-radius: 12px 12px 0 0; }
+.preview-header .section-description, .result-header .section-description { margin-bottom: 0; }
+.result-content { flex: 1; min-width: 0; }
+.result-fields { display: grid; gap: 16px; }
+.result-fields .result-response-label { margin: 0; }
+.result-field { display: grid; gap: 6px; min-width: 0; }
+.result-field > span { font-size: 13px; font-weight: 600; overflow-wrap: anywhere; }
+.result-field textarea { resize: vertical; min-height: 64px; line-height: 1.6; }
+.result-actions { position: sticky; bottom: 0; z-index: 5; padding: 16px; border-top: 1px solid var(--line); background: white; border-radius: 0 0 12px 12px; box-shadow: 0 -6px 16px #0f172a06; }
+.result-actions p { font-size: 12px; margin-bottom: 12px; color: var(--secondary); }
+.result-actions p.success { color: var(--success); }
+.result-action-buttons { display: flex; gap: 8px; flex-wrap: wrap; }
+.result-action-buttons .btn { flex: 1; white-space: nowrap; }
+.agent-trigger { bottom: 112px; }
+.agent-panel { bottom: 180px; }
+@media (max-width: 900px) {
+  .workspace-layout { padding: 16px; }
+  .workspace { grid-template-columns: minmax(0, 1fr); }
+  .workspace .preview-panel { position: static; min-height: 460px; height: 65dvh; }
+  .workspace .right-panel { min-height: 360px; }
+}
+@media (max-width: 560px) {
+  .header { height: auto; min-height: 64px; flex-wrap: wrap; padding: 12px 16px; }
+  .header-right { margin-left: auto; gap: 16px; }
+  .title { font-size: 16px; }
+  .account-name { max-width: 140px; }
+  .help-content { width: min(280px, calc(100vw - 32px)); }
+  .account-dropdown { width: 160px; }
+  .fields-section { padding: 12px; }
+  .field-source-block .field-preset { max-width: none; }
+  .preview-container { padding: 12px; }
+  .result-content { padding: 16px; }
+}
+
+.agent-mode-controls {
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.agent-mode-controls p { margin: 6px 0 0; }
+.agent-messages { min-height: 0; }
+
+.account-dropdown { display: grid; gap: 8px; width: 190px; }
+.account-dropdown p { margin: 0; font-size: 12px; }
+.account-test-status { color: var(--primary); }
+.account-management {
+  width: min(760px, calc(100vw - 32px));
+  max-height: calc(100vh - 48px);
+  padding: 0;
+  margin: auto;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: white;
+  color: var(--ink);
+  box-shadow: 0 16px 48px #0f172a30;
+}
+.account-management::backdrop { background: #0f172a66; }
+.account-management .field-modal-header,
+.account-management .field-modal-footer { padding: 16px 20px; }
+.account-management-body { padding: 0 20px 20px; }
+.account-search { display: grid; gap: 6px; margin: 16px 0; font-size: 13px; }
+.account-search input { width: 100%; padding: 10px; border: 1px solid var(--line); border-radius: 8px; }
+.account-table-scroll { overflow-x: auto; }
+.account-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 13px; }
+.account-table th, .account-table td { padding: 12px 8px; border-bottom: 1px solid var(--line); }
+.account-table td:first-child { overflow-wrap: anywhere; }
+.account-table td span { display: block; margin-top: 4px; }
+.account-permission-toggle { display: flex; gap: 8px; align-items: center; white-space: nowrap; cursor: pointer; }
+
+/* AI 助手：浮動對話框可展開成右側工作區。 */
+.agent-header-actions { display: flex; align-items: center; gap: 6px; }
+.agent-header, .agent-mode-controls, .agent-input-row { flex-shrink: 0; }
+.agent-panel .agent-mode-controls p { padding: 0; }
+.agent-trigger[hidden] { display: none; }
+.agent-panel-expanded {
+  z-index: 40;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  /* 寬度由 useResizablePanel 寫進 :root 的變數，拖曳把手即時更新；
+     沒有值時（還沒拖過）退回預設的 30% */
+  width: var(--agent-panel-width, 30%);
+  height: 100vh;
+  height: 100dvh;
+  border-radius: 0;
+  border-width: 0 0 0 1px;
+  box-shadow: -8px 0 32px #0f172a20;
+}
+.agent-panel-expanded .agent-header { padding: 16px 20px; }
+.agent-panel-expanded .agent-messages { padding: 20px; overscroll-behavior: contain; }
+.agent-panel-expanded .agent-input-row { padding: 16px 20px max(16px, env(safe-area-inset-bottom)); }
+.agent-panel-expanded .agent-message { font-size: 14px; }
+.agent-mode-controls { max-height: 30%; overflow-y: auto; }
+/* 容器寬度隨助手分欄縮小，內部工具列／文件／結果依可用空間重排。 */
+.recognition-workspace { width: 100%; min-width: 0; container: recognition / inline-size; }
+/* 與面板讀同一個變數，兩邊寬度才不會對不上 */
+#appShell:has(> .agent-panel-expanded) > .recognition-workspace { width: calc(100% - var(--agent-panel-width, 30%)); }
+/* 兩欄的最小寬度相加（380 + 320 + 16 間距）約 716px，
+   低於這個寬度左右排列就沒有意義了，改成分頁：
+   每個面板拿到完整寬度，頁面也不會被拉得很長。
+   堆疊其實同樣看不到兩邊，卻要捲更遠，所以不採用。 */
+@container recognition (max-width: 720px) {
+  .workspace-layout { padding: 16px; }
+  .workspace { grid-template-columns: minmax(0, 1fr); }
+  .workspace .preview-panel { position: static; min-height: 460px; height: 65dvh; }
+  .workspace .right-panel { min-height: 360px; }
+
+  .workspace-tabs { display: flex; }
+  .workspace-showing-preview .right-panel,
+  .workspace-showing-result .preview-panel { display: none; }
+}
+@container recognition (max-width: 560px) {
+  .header { height: auto; min-height: 64px; flex-wrap: wrap; padding: 12px 16px; }
+  .header-right { margin-left: auto; gap: 16px; }
+  .title { font-size: 16px; }
+  .account-name { max-width: 140px; }
+  .fields-section, .preview-container { padding: 12px; }
+  .result-content { padding: 16px; }
+}
+@media (max-width: 900px) {
+  .agent-panel-expanded { width: 100%; border: 0; }
+  #appShell:has(> .agent-panel-expanded) > .recognition-workspace { width: 100%; }
+}
+
+.agent-attach { flex-shrink: 0; align-self: center; }
+.agent-attachment {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 14px 8px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  flex-shrink: 0;
+  min-width: 0;
+}
+.agent-attachment span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.agent-attachment-error { margin: 0 14px 8px; color: #b42318; flex-shrink: 0; }
+
+.agent-image-thumbnail { width: 56px; height: 56px; object-fit: contain; border-radius: 4px; background: white; flex-shrink: 0; }
+.agent-panel .agent-image-status { margin: 0; padding: 4px 14px; }
+
+.agent-message-image { margin: 0 0 8px; width: 260px; max-width: 100%; }
+.agent-message-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 320px;
+  object-fit: contain;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.12);
+}
+.agent-message-image figcaption { margin-top: 4px; font-size: 11px; overflow-wrap: anywhere; }
+.agent-message-file {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+  padding: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.12);
+}
+.agent-message-file > .icon { flex-shrink: 0; }
+.agent-message-file > div { min-width: 0; }
+.agent-message-changes {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--secondary);
+}
+.agent-message-changes > span { min-width: 0; flex: 1; overflow-wrap: anywhere; }
+.agent-message-changes > .btn { flex-shrink: 0; padding: 2px 8px; font-size: 12px; }
+.agent-message-filename { display: block; overflow-wrap: anywhere; font-weight: 600; }
+.agent-message-filesize { display: block; font-size: 11px; opacity: 0.85; }
+
+.agent-active-context { display: flex; align-items: center; gap: 4px; padding: 0 12px 6px; color: var(--secondary); font-size: 12px; flex-shrink: 0; }
+.agent-thinking { display: flex; align-items: center; gap: 10px; }
+.agent-thinking-dots { display: inline-flex; align-items: center; gap: 4px; height: 18px; }
+.agent-thinking-dots > span { width: 6px; height: 6px; border-radius: 50%; background: var(--primary); animation: agent-thinking-pulse 1.2s ease-in-out infinite; }
+.agent-thinking-dots > span:nth-child(2) { animation-delay: 0.15s; }
+.agent-thinking-dots > span:nth-child(3) { animation-delay: 0.3s; }
+@keyframes agent-thinking-pulse { 0%, 60%, 100% { transform: translateY(0); opacity: 0.4; } 30% { transform: translateY(-4px); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .agent-thinking-dots > span { animation: none; opacity: 0.7; } }
+
+/* 辨識結果預設唯讀，進入編輯模式才顯示欄位操作。 */
+.result-header-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.result-header-actions .btn { white-space: nowrap; }
+.result-field-heading { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.result-field-heading > span { font-size: 13px; font-weight: 600; overflow-wrap: anywhere; }
+.result-field-heading input { flex: 1; min-width: 0; }
+.result-field-heading .btn { flex-shrink: 0; }
+.result-field textarea[readonly] { background: #f8fafc; border-color: transparent; }
+
+/* ── 一般文件辨識 ─────────────────────────────────────────────
+   辨識模式卡片與逐頁全文面板。發票辨識不使用這裡的任何規則。 */
+
+/* 頂部工具列：辨識模式 ｜ 欄位範本 ｜ 開始辨識，收在同一列 */
+/* ── 頂部工具列 ──────────────────────────────────────────────
+   用 Grid 而不是 flex 的縮放規則：欄位寬度是寫死的意圖，
+   不是「誰先被壓縮」的競賽，所以不會改了一個寬度弄壞另一個。
+
+     欄 1  辨識模式    max-content（永遠完整顯示，不裁不縮）
+     欄 2  欄位範本    minmax(0, 1fr)（唯一有彈性的欄，壓縮只發生在這裡的下拉）
+     欄 3  開始辨識    max-content（永遠完整顯示）
+
+   寬度不足時不靠壓縮硬撐，而是由 container query 換成兩行／三行。
+   量的是工具列自己的寬度，所以 AI 助手展開、小螢幕、瀏覽器縮放都適用。 */
+
+.toolbar-shell { container-type: inline-size; }
+
+.toolbar-card {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr) max-content;
+  align-items: center;
+  gap: 12px 16px;
+  padding: 16px 20px;
+}
+/* 一般文件辨識沒有欄位範本，第二欄空著，1fr 自然把開始辨識推到右邊 */
+.toolbar-block-mode { grid-column: 1; }
+.toolbar-block-fields { grid-column: 2; }
+.toolbar-actions { grid-column: 3; justify-self: end; }
+
+.toolbar-block { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.toolbar-icon { flex-shrink: 0; color: var(--primary); }
+/* 文字不縮也不裁：要嘛完整顯示，要嘛整條工具列換行 */
+.toolbar-block-body { display: flex; flex-direction: column; flex-shrink: 0; }
+.toolbar-title { font-size: 14px; font-weight: 600; color: var(--ink); white-space: nowrap; }
+.toolbar-desc { margin-top: 2px; font-size: 12px; color: var(--secondary); white-space: nowrap; }
+.toolbar-toggle { margin: 0; flex-shrink: 0; }
+.toolbar-toggle .field-mode-toggle-item { padding: 8px 14px; }
+
+/* 這一列裡只有下拉可以縮，按鈕不縮 */
+.toolbar-field-row { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; }
+.toolbar-field-row .field-preset { margin: 0; flex: 1 1 auto; min-width: 120px; max-width: 260px; }
+.toolbar-settings-button { flex-shrink: 0; white-space: nowrap; }
+.toolbar-preset-error { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--error); }
+.toolbar-preset-error .btn { flex-shrink: 0; }
+
+.toolbar-actions { display: flex; align-items: center; }
+.toolbar-actions .preview-actions { margin: 0; }
+.toolbar-actions .extract-button { padding: 0 18px; height: 40px; }
+
+/* 兩行：上排是辨識模式與開始辨識，欄位範本獨佔下排。
+   不把模式與範本並排，是因為兩塊相加逼近可用寬度，
+   差幾十像素就會把「欄位設定」擠出卡片；給範本一整行就永遠不會發生。 */
+@container (max-width: 1150px) {
+  .toolbar-card { grid-template-columns: minmax(0, 1fr) max-content; }
+  .toolbar-block-mode { grid-column: 1; grid-row: 1; }
+  .toolbar-actions { grid-column: 2; grid-row: 1; justify-self: end; }
+  .toolbar-block-fields { grid-column: 1 / -1; grid-row: 2; }
+  .toolbar-field-row .field-preset { max-width: 320px; }
+}
+
+/* 三行：連「辨識模式 + 開始辨識」都排不下時，每塊各佔一行 */
+@container (max-width: 640px) {
+  .toolbar-card { grid-template-columns: minmax(0, 1fr); }
+  .toolbar-block-mode { grid-column: 1; grid-row: 1; }
+  .toolbar-block-fields { grid-column: 1; grid-row: 2; }
+  .toolbar-actions { grid-column: 1; grid-row: 3; justify-self: stretch; }
+  .toolbar-actions .preview-actions,
+  .toolbar-actions .extract-button-hint,
+  .toolbar-actions .extract-button { width: 100%; }
+  .toolbar-field-row .field-preset { max-width: none; }
+}
+
+/* 欄位設定 Modal：內容沿用原本的欄位設定卡 */
+.field-settings-modal { max-width: 720px; width: 100%; max-height: calc(100dvh - 48px); }
+/* 底線分頁，與工作區的膠囊切換不同，避免兩種切換長得一樣 */
+.field-tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-bottom: 20px; }
+.field-tab {
+  padding: 12px 20px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--secondary);
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 8px 8px 0 0;
+}
+.field-tab:hover { color: var(--primary); }
+.field-tab.is-active { color: var(--primary); border-bottom-color: var(--primary); background: var(--soft-blue); }
+/* 底部按鈕列：儲存為範本靠左，取消／套用設定靠右 */
+.field-settings-footer { justify-content: space-between; flex-wrap: wrap; }
+.field-settings-footer-actions { display: flex; gap: 8px; margin-left: auto; }
+.field-save-preset { flex-shrink: 0; white-space: nowrap; }
+.field-hint-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 20px;
+  padding: 14px 16px;
+  border: 1px solid #dbeafe;
+  border-radius: 10px;
+  background: var(--soft-blue);
+}
+.field-hint-card .icon { flex-shrink: 0; color: var(--primary); }
+.field-hint-card strong { display: block; font-size: 13px; color: var(--primary-hover); }
+.field-hint-card p { margin: 4px 0 0; font-size: 12.5px; color: var(--secondary); line-height: 1.6; }
+/* 這個 Modal 內容比「儲存範本」多，textarea 不需要佔掉那麼多高度 */
+.field-settings-modal .field-modal-textarea { min-height: 120px; }
+.field-settings-modal .field-modal-body { padding: 20px 24px; }
+.field-settings-heading { display: flex; align-items: flex-start; gap: 12px; min-width: 0; }
+.field-settings-heading .icon { flex-shrink: 0; margin-top: 2px; color: var(--primary); }
+.field-settings-heading h3 { margin: 0; }
+.field-settings-heading .section-description { margin: 2px 0 0; }
+.field-settings-modal .fields-section { padding: 0; }
+
+.fulltext-view-toggle {
+  display: flex;
+  margin: 16px 16px 0;
+  border-radius: 10px;
+}
+.fulltext-view-toggle .field-mode-toggle-item { flex: 1; white-space: nowrap; }
+
+/* 逐頁卡片 */
+.fulltext-page + .fulltext-page { margin-top: 16px; }
+.fulltext-page {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--surface);
+}
+.fulltext-page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  background: #f8fafc;
+  border-bottom: 1px solid var(--line);
+}
+.fulltext-page-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 4px;
+  border: 0;
+  background: transparent;
+  color: var(--primary);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.fulltext-page-toggle .icon { transition: transform .15s ease; }
+/* 收合時箭頭轉成指向右邊，維持「展開 = 向下」的直覺 */
+.fulltext-page-toggle .icon.is-collapsed { transform: rotate(-90deg); }
+.fulltext-page-header .btn-ghost { flex-shrink: 0; font-size: 12.5px; color: var(--secondary); }
+.fulltext-page-header .btn-ghost:hover { color: var(--primary); }
+.fulltext-page-body { padding: 16px; }
+.fulltext-page-body > .section-description { margin: 0; }
+
+/* 原始文字：保留 OCR 的換行，長行可捲動 */
+.fulltext-raw {
+  margin: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12.5px;
+  line-height: 1.8;
+  color: var(--ink);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* 格式化內容：react-markdown 的輸出沒有樣式，這裡補齊可用到的那幾種語法 */
+.fulltext-markdown { font-size: 13.5px; line-height: 1.8; color: var(--ink); overflow-wrap: anywhere; }
+.fulltext-markdown > :first-child { margin-top: 0; }
+.fulltext-markdown > :last-child { margin-bottom: 0; }
+.fulltext-markdown h1 { font-size: 19px; font-weight: 700; margin: 0 0 12px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.fulltext-markdown h2,
+.fulltext-markdown h3 {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 20px 0 10px;
+  padding-left: 10px;
+  /* 設計稿的藍色左標記 */
+  border-left: 3px solid var(--primary);
+  line-height: 1.4;
+}
+.fulltext-markdown h3 { font-size: 14px; }
+.fulltext-markdown p { margin: 0 0 10px; }
+.fulltext-markdown strong { font-weight: 600; }
+.fulltext-markdown ul,
+.fulltext-markdown ol { margin: 0 0 10px; padding-left: 24px; }
+.fulltext-markdown li { margin-bottom: 4px; }
+.fulltext-markdown li::marker { color: var(--primary); font-weight: 600; }
+.fulltext-markdown hr { border: 0; border-top: 1px solid var(--line); margin: 16px 0; }
+.fulltext-markdown table { width: 100%; border-collapse: collapse; margin: 0 0 12px; font-size: 12.5px; }
+.fulltext-markdown th,
+.fulltext-markdown td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+.fulltext-markdown th { background: #f8fafc; font-weight: 600; }
+
+/* ── AI 助手的問候卡與建議問題 ───────────────────────────── */
+
+.agent-intro { display: grid; gap: 20px; }
+.agent-greeting { display: flex; align-items: flex-start; gap: 12px; }
+.agent-greeting .icon { flex-shrink: 0; color: var(--primary); }
+.agent-greeting strong { display: block; font-size: 14px; margin-bottom: 6px; }
+.agent-greeting p { margin: 0; font-size: 12.5px; color: var(--secondary); line-height: 1.7; }
+
+.agent-suggestions { display: grid; gap: 8px; }
+.agent-suggestions-label { margin: 0 0 2px; font-size: 12.5px; font-weight: 600; color: var(--ink); }
+/* 整列都可以點，右側箭頭只是視覺提示 */
+.agent-suggestion {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13px;
+  text-align: left;
+}
+.agent-suggestion:hover:not(:disabled) { border-color: var(--primary); background: var(--soft-blue); color: var(--primary-hover); }
+.agent-suggestion:disabled { opacity: .6; }
+.agent-suggestion .icon { flex-shrink: 0; color: var(--muted); }
+
+/* 表格自己水平捲動，不把卡片撐破 */
+.fulltext-table-scroll { overflow-x: auto; margin: 0 0 12px; }
+.fulltext-table-scroll table { margin: 0; min-width: 100%; width: max-content; }
+
+/* 視窗或面板很窄時（例如 AI 助手展開），工具列與結果面板改成堆疊 */
+@media (max-width: 560px) {
+  .fulltext-view-toggle { flex-wrap: wrap; }
+  .fulltext-view-toggle .field-mode-toggle-item { white-space: normal; }
+  .fulltext-page-header { flex-wrap: wrap; }
+  .fulltext-page-body, .recognition-mode-note { padding: 12px; }
+
+  .field-tabs { overflow-x: auto; }
+  .field-tab { white-space: nowrap; }
+  .field-settings-footer-actions { width: 100%; }
+  .field-settings-footer-actions .btn { flex: 1; }
+}
+
+/* ── 窄版面的分頁切換 ─────────────────────────────────────── */
+
+/* 寬版面兩塊並排，不需要分頁列 */
+.workspace-tabs { display: none; gap: 4px; padding: 4px; border-radius: 10px; background: #f1f5f9; }
+.workspace-tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--secondary);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.workspace-tab .icon { flex-shrink: 0; }
+.workspace-tab:hover { color: var(--primary); }
+.workspace-tab.is-active { background: white; color: var(--primary); box-shadow: var(--shadow); }
+/* 有結果但停在預覽頁時，提示另一頁有東西可看 */
+.workspace-tab-dot { width: 6px; height: 6px; border-radius: 999px; background: var(--primary); }
+
+/* ── AI 助手的寬度拖曳把手 ────────────────────────────────── */
+
+.agent-resize-handle {
+  position: absolute;
+  top: 0;
+  left: -3px;
+  bottom: 0;
+  /* 視覺上是一條細線，但實際可抓取的範圍要寬一點才好對準 */
+  width: 8px;
+  z-index: 1;
+  cursor: col-resize;
+  background: transparent;
+}
+.agent-resize-handle:hover,
+.agent-resize-handle:focus-visible { background: var(--primary); opacity: .35; }
+.agent-resize-handle:focus-visible { outline: none; }
+/* 拖曳期間鎖住整頁的游標與選取，不然會選到面板裡的文字 */
+body.is-resizing-panel { cursor: col-resize; user-select: none; }
+body.is-resizing-panel * { cursor: col-resize !important; }

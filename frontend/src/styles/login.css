@@ -1,0 +1,415 @@
+/* 最初的登入畫面（UI-07）：兩欄式 Microsoft SSO 登入首頁。 */
+
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 48px;
+  background: #f3f8ff;
+}
+
+.login-container {
+  width: min(1540px, calc(100vw - 96px));
+  height: min(760px, calc(100vh - 64px));
+  min-height: 680px;
+  max-width: 1540px;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1.38fr) minmax(420px, 1fr);
+  background: #ffffff;
+  border: 1px solid #dce8f5;
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(47, 91, 150, 0.12);
+}
+
+/* ===== 左側：品牌 / 系統介紹 Hero Panel ===== */
+.login-hero {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: 32px 48px 36px;
+  background: linear-gradient(135deg, #f6fbff 0%, #eef7ff 50%, #e8f4ff 100%);
+}
+.login-hero::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  width: 520px;
+  height: 520px;
+  left: -250px;
+  top: 160px;
+  border-radius: 50%;
+  background: rgba(112, 181, 255, 0.1);
+}
+.login-hero::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  width: 600px;
+  height: 600px;
+  right: -280px;
+  bottom: 40px;
+  border-radius: 50%;
+  background: rgba(159, 221, 255, 0.12);
+  pointer-events: none;
+}
+.login-hero-inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  max-width: 760px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.hero-brand {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.hero-brand-logo {
+  width: 54px;
+  height: 54px;
+  object-fit: contain;
+}
+.hero-brand-title {
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #102a56;
+}
+.hero-brand-subtitle {
+  margin-top: 3px;
+  font-size: 15px;
+  font-weight: 500;
+  color: #536b90;
+}
+
+.hero-heading-block {
+  flex-shrink: 0;
+  margin-top: 36px;
+}
+.hero-title {
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: #102a56;
+}
+.hero-title-accent {
+  background: linear-gradient(90deg, #2563eb, #14b8a6);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.hero-subtitle {
+  margin-top: 12px;
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #536b90;
+}
+
+.hero-illustration {
+  /* 撐滿標題與 features 之間「剩下」的空間就好，圖片實際大小、長寬比
+     都用 object-fit: contain 自動縮放，不會把 features 擠出畫面外。
+     拿掉寬度上限，讓圖片盡量放大到可用空間 */
+  flex: 1;
+  min-height: 0;
+  align-self: center;
+  margin-top: 12px;
+  width: 100%;
+  max-width: none;
+  object-fit: contain;
+}
+
+.hero-features {
+  flex-shrink: 0;
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.hero-feature {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.hero-feature-icon {
+  width: 58px;
+  height: 58px;
+  object-fit: contain;
+  margin-bottom: 10px;
+}
+.hero-feature-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #18335f;
+}
+.hero-feature-desc {
+  margin-top: 4px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #8191aa;
+}
+
+/* ===== 右側：Login Panel ===== */
+.login-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 64px;
+  background: #ffffff;
+}
+
+.login-help-menu {
+  position: absolute;
+  top: 32px;
+  right: 32px;
+  z-index: 2;
+}
+.login-help-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: #60728f;
+  cursor: pointer;
+}
+
+.login-panel-illustration {
+  position: absolute;
+  z-index: 0;
+  left: 50%;
+  bottom: 38px;
+  transform: translateX(-50%);
+  width: 72%;
+  max-width: 520px;
+  opacity: 0.55;
+  pointer-events: none;
+  object-fit: contain;
+}
+
+.login-panel-content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 510px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translateY(-24px);
+}
+
+.login-panel-logo {
+  width: 92px;
+  height: 92px;
+  margin: 0 auto;
+  object-fit: contain;
+}
+.login-panel-title {
+  margin-top: 18px;
+  text-align: center;
+}
+.login-panel-title-cn {
+  font-size: 30px;
+  font-weight: 700;
+  color: #102a56;
+}
+.login-panel-title-en {
+  margin-top: 5px;
+  font-size: 17px;
+  font-weight: 500;
+  color: #405d86;
+}
+
+.login-divider {
+  width: 100%;
+  margin: 44px 0 24px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  color: #7385a3;
+  font-size: 14px;
+  font-weight: 400;
+  white-space: nowrap;
+}
+.login-divider::before,
+.login-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #d9e3f0;
+}
+
+.ms-login-button {
+  width: 100%;
+  height: 64px;
+  border: none;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 0 22px;
+  background: linear-gradient(90deg, #1267e8 0%, #075ce0 100%);
+  box-shadow: 0 10px 22px rgba(37, 99, 235, 0.18);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.ms-login-button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 26px rgba(37, 99, 235, 0.25);
+  background: #0755d6;
+}
+.ms-login-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.85;
+}
+.ms-login-text {
+  flex: none;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 600;
+  color: #ffffff;
+}
+.ms-login-button .icon {
+  flex-shrink: 0;
+  width: 20px;
+  color: #ffffff;
+}
+.ms-login-button .spinner {
+  color: #ffffff;
+}
+
+.login-error {
+  width: 100%;
+  margin-top: 12px;
+  padding: 12px 14px;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  background: #fef2f2;
+  color: #b91c1c;
+  font-size: 13px;
+}
+
+.login-security-note {
+  width: 100%;
+  margin-top: 28px;
+  padding: 18px 20px;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  border: 1px solid #e3edf7;
+  border-radius: 10px;
+  background: #f4f8fd;
+}
+.login-security-note .icon {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  color: var(--accent);
+}
+.login-security-note p {
+  font-size: 13px;
+  line-height: 1.7;
+  color: #71829f;
+}
+
+.login-panel-footer {
+  position: absolute;
+  z-index: 1;
+  bottom: 18px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 11px;
+  color: #94a3b8;
+}
+
+@media (max-width: 1200px) {
+  .login-container {
+    grid-template-columns: 52% 48%;
+  }
+  .login-hero {
+    padding: 32px;
+  }
+  .login-panel {
+    padding: 32px 40px;
+  }
+  .hero-title {
+    font-size: 38px;
+  }
+  .hero-subtitle {
+    font-size: 18px;
+  }
+  .hero-illustration {
+    max-width: 560px;
+  }
+}
+
+@media (max-width: 900px) {
+  .login-page {
+    padding: 16px;
+  }
+  .login-container {
+    display: block;
+    width: 100%;
+    height: auto;
+    min-height: calc(100vh - 32px);
+  }
+  .login-hero {
+    display: none;
+  }
+  .login-panel {
+    min-height: calc(100vh - 32px);
+    padding: 72px 28px 100px;
+  }
+  .login-panel-content {
+    max-width: 460px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .login-page {
+    padding: 0;
+  }
+  .login-container {
+    width: 100%;
+    min-height: 100vh;
+    border-radius: 0;
+    border: none;
+  }
+  .login-panel {
+    padding: 72px 20px 100px;
+  }
+  .login-panel-logo {
+    width: 80px;
+    height: 80px;
+  }
+  .login-panel-title-cn {
+    font-size: 26px;
+  }
+  .ms-login-button {
+    height: 58px;
+  }
+  .ms-login-text {
+    font-size: 16px;
+  }
+  .login-security-note {
+    padding: 16px;
+  }
+  .login-panel-illustration {
+    width: 90%;
+  }
+}

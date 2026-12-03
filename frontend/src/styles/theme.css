@@ -1,0 +1,18 @@
+:root {
+  --ink: #0f172a;
+  --secondary: #475569;
+  --muted: #94a3b8;
+  --line: #e2e8f0;
+  --surface: #ffffff;
+  --canvas: #f5f7fa;
+  --soft-blue: #eff6ff;
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --accent: #0891b2;
+  --accent-soft: #ecfeff;
+  --success: #16a34a;
+  --warning: #f59e0b;
+  --error: #dc2626;
+  --focus: 0 0 0 3px rgba(37, 99, 235, 0.1);
+  --shadow: 0 2px 8px rgba(15, 23, 42, 0.035);
+}

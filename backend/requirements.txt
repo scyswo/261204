@@ -1,0 +1,13 @@
+fastapi
+uvicorn
+python-multipart
+python-dotenv
+httpx
+pyjwt[crypto]
+pwdlib[argon2]
+
+# database
+pyodbc==5.3.0
+
+# Structured extraction output
+langchain-core==1.6.2
